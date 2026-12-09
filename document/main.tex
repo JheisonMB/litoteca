@@ -1,0 +1,132 @@
+% Informe de entrega - Litoteca.
+% Compilado con texforge (tectonic/XeTeX), fuente UTF-8.
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[lining]{ebgaramond}
+\usepackage{ebgaramond-maths}
+\usepackage{microtype}
+\usepackage[skip=0.55\baselineskip]{parskip}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{longtable}
+
+\definecolor{reportink}{HTML}{1D1510}
+\definecolor{reportaccent}{HTML}{87222C}
+\definecolor{reportmark}{HTML}{87222C}
+\newcommand{\lblAuthor}{Autor}
+\newcommand{\lblCourse}{Asignatura}
+\addto\captionsspanish{\renewcommand{\lblAuthor}{Autor}\renewcommand{\lblCourse}{Asignatura}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{reportink}}
+{\textcolor{reportaccent}{\thesection}}{0.75em}{}
+\titlespacing*{\section}{0pt}{1.4\baselineskip}{0.5\baselineskip}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{reportink}}
+{\textcolor{reportaccent}{\thesubsection}}{0.75em}{}
+\titlespacing*{\subsection}{0pt}{1.1\baselineskip}{0.35\baselineskip}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{reportink}}
+{\textcolor{reportaccent}{\thesubsubsection}}{0.75em}{}
+\titlespacing*{\subsubsection}{0pt}{0.9\baselineskip}{0.25\baselineskip}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=reportaccent,
+  urlcolor=reportaccent,
+  citecolor=reportaccent,
+  breaklinks=true,
+  pdftitle={Litoteca: clasificación de rocas con visión por computador},
+  pdfauthor={Jheison Martinez Bolivar}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\begin{document}
+
+  \pagenumbering{roman}
+
+  \begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\scshape\Large Universidad de La Salle \par}
+    \vspace{0.35cm}
+    {\large Facultad de Ingeniería \par}
+    \vspace{0.8cm}
+    {\color{reportmark}\rule{4cm}{2.4pt}\par}
+    \vspace{1.8cm}
+    {\huge\bfseries Litoteca \par}
+    \vspace{0.5cm}
+    {\Large Clasificación de rocas con visión por computador e integración en aplicación web \par}
+    \vspace{2.4cm}
+    {\large
+      \textbf{\lblAuthor:} Jheison Martinez Bolivar\\[0.35cm]
+      \textbf{\lblCourse:} Visión por Computador\\[0.35cm]
+      \textbf{Actividad:} Implementación de modelo de clasificación y aplicación práctica\par}
+    \vfill
+    {\large Bogotá, Colombia \par}
+    \vspace{0.25cm}
+    {\large \today \par}
+    \vspace*{1.0cm}
+  \end{titlepage}
+
+  \begin{abstract}
+    \noindent Litoteca es un prototipo de clasificación de muestras de roca con visión por
+    computador, integrado en una aplicación web móvil. El sistema permite capturar
+    o cargar una imagen de una roca, enviarla a un modelo de clasificación y
+    presentar la predicción junto con una ficha explicativa: nombre común y técnico,
+    origen, proceso de formación, gemelas probables y nivel de confianza.
+
+    El dataset se preparó a partir del conjunto \emph{Rock Classification} de
+    Kaggle/Roboflow, con 9 clases ígneas y sedimentarias. Se realizó deduplicación
+    por imagen original, reconstrucción de splits sin fuga entre entrenamiento,
+    validación y prueba, y limpieza de conflictos de etiquetado. Se generó además
+    una versión limpia para entrenamiento en Azure Custom Vision, eliminando
+    aumentos sintéticos redundantes y conflictos de etiqueta.
+
+    La aplicación fue desplegada como sitio estático en Cloudflare Pages, con una
+    Pages Function que actúa como proxy del modelo. Se entrenaron iteraciones Quick
+    y una iteración Advanced para clasificación multiclase, además de un detector
+    binario roca/no-roca como guardrail. La iteración Advanced se publicó como
+    \texttt{litoteca-v2} por su mejor desempeño verificado (109/146 vs 101/146 de
+    Quick v2 en validación sintética API) y quedó conectada a la aplicación. El
+    documento consolida la arquitectura, el proceso de datos, los resultados
+    verificados y la validación sintética disponible.
+  \end{abstract}
+
+  \clearpage
+  \tableofcontents
+  \clearpage
+
+  \pagenumbering{arabic}
+
+  \input{sections/introduction}
+  \input{sections/background}
+  \input{sections/methodology}
+  \input{sections/results}
+  \input{sections/conclusions}
+
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{\refname}
+  \bibliographystyle{plain}
+  \bibliography{bib/references}
+
+  \appendix
+  \input{sections/appendix}
+
+\end{document}
